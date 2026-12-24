@@ -20,6 +20,21 @@ AdsJumbo shows banner and interstitial ads in Windows apps and games and pays yo
 
 If you are starting a new app, use the **Web SDK** or **WebView2**. The NuGet packages are kept for existing apps.
 
+## Package status
+
+| Package | Platforms | Latest | Status |
+|---|---|---|---|
+| Web SDK `https://adsjumbo.com/adsjumbo-ads.js` | Electron, Tauri, NW.js, WinJS, JCEF, CefSharp, Flutter webviews, websites | 1.0.0 (Dec 2026) | **Current**, recommended |
+| WebView2 (no package, see below) | WPF / WinForms on .NET 6–9, WinUI 3, .NET MAUI on Windows | — | **Current**, recommended |
+| NuGet [`AdsJumbo`](https://www.nuget.org/packages/AdsJumbo/) | UWP C# / XAML, Unity (UWP) | 5.9.1 | Legacy: still serves ads, no new versions |
+| NuGet [`AdsJumbo.Native`](https://www.nuget.org/packages/AdsJumbo.Native/) | UWP C++ / DirectX, Unity IL2CPP | 1.2.0 | Legacy: still serves ads, no new versions (x86, x64, ARM, ARM64) |
+| NuGet [`AdsJumbo.WinForm.WPF`](https://www.nuget.org/packages/AdsJumbo.WinForm.WPF/) | WinForms / WPF on .NET Framework 4.6.2–4.8 | 1.5.0 | Legacy: still serves ads, uses the Internet Explorer engine (clicks may fail on PCs without IE). Move to WebView2 |
+| Old WinJS SDK `https://adsjumbo.com/sdk.js` (`sdk.showBanner`) | UWP JavaScript apps built before 2026 | — | Legacy: still serves ads. New apps: use the Web SDK |
+
+Apps built with any older version keep working: the ad addresses they use are still served.
+
+Not available as a package yet: Java (Swing / JavaFX) and Flutter. Use the [web view approach](#java-jcef-javafx-webview-flutter-other-frameworks).
+
 ## Ad formats and sizes
 
 - **Banner ads:** 728x90, 468x60, 320x50, 300x50, 300x250, 336x280, 160x600, 300x600, 160x1000. Banners refresh every 60 seconds while the window is visible.
