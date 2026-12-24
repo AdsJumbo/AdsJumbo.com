@@ -97,7 +97,6 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <PackageCertificateKeyFile>AdsJumbo_Example_Native_TemporaryKey.pfx</PackageCertificateKeyFile>
     <PackageCertificateThumbprint>869DE537FF84E0BA8B2A5698FF6A62B93C054207</PackageCertificateThumbprint>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">
@@ -157,7 +156,6 @@
     <AppxManifest Include="Package.appxmanifest">
       <SubType>Designer</SubType>
     </AppxManifest>
-    <None Include="AdsJumbo_Example_Native_TemporaryKey.pfx" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>

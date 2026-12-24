@@ -1,0 +1,12 @@
+{
+  "name": "adsjumbo-electron-example",
+  "version": "1.0.0",
+  "description": "AdsJumbo banner and interstitial ads in an Electron app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

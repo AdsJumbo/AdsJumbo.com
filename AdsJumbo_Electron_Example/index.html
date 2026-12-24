@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AdsJumbo Electron example</title>
+  <!-- Allow AdsJumbo in your Content-Security-Policy -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://adsjumbo.com; frame-src https://adsjumbo.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; }
+    .slot { margin: 16px 0; }
+    button { padding: 8px 16px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <h1>AdsJumbo Electron example</h1>
+  <p>Replace <code>YOUR_APP_ID</code> with the App ID from your AdsJumbo dashboard.</p>
+
+  <!-- Banner 728x90 -->
+  <div class="slot">
+    <div class="adsjumbo-ad" id="topBanner" data-app="YOUR_APP_ID" data-size="728x90"></div>
+  </div>
+
+  <!-- Banner 300x250 -->
+  <div class="slot">
+    <div class="adsjumbo-ad" data-app="YOUR_APP_ID" data-size="300x250"></div>
+  </div>
+
+  <button id="showInterstitial">Show interstitial ad</button>
+  <p id="status"></p>
+
+  <script src="https://adsjumbo.com/adsjumbo-ads.js" async></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

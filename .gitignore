@@ -1,0 +1,4 @@
+
+# Test signing certificates: Visual Studio creates its own on first build
+*.pfx
+!AdsJumbo_Example_Unity3D/**/*.pfx

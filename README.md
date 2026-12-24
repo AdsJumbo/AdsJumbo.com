@@ -1,243 +1,315 @@
-<img src="https://avatars1.githubusercontent.com/u/61216441?s=460&v=4" width="100" alt="AdsJumbo.com" data-canonical-src="https://avatars1.githubusercontent.com/u/61216441?s=460&v=4">  &nbsp;&nbsp;
-<img src="https://adsjumbo.com/windows-store.png" width="100" alt="AdsJumbo.com - Windows Store Advertising SDK" data-canonical-src="https://adsjumbo.com/windows-store.png">
+<img src="https://avatars1.githubusercontent.com/u/61216441?s=460&v=4" width="100" alt="AdsJumbo.com"> <img src="https://adsjumbo.com/windows-store.png" width="100" alt="AdsJumbo.com - Windows advertising SDK">
 
-# AdsJumbo.com-SDK: Advertising SDK
-This repository contains the AdsJumbo.com SDK for Windows 10 and desktop apps & games. This allows you to display advertisements in the apps & games published in Windows Store and as well in the classic Windows apps (WinForm & WPF desktop apps). AdsJumbo.com provides ad solution for Windows 10 developers (Windows Store) and desktop developers (eg. Softpedia). Visit: https://AdsJumbo.com 💻 📱 🚀
+# AdsJumbo SDK: ads for Windows apps, desktop apps and HTML apps
 
-💻 Download at NuGet: https://www.nuget.org/packages/AdsJumbo/
-</br>
-ℹ️ Additional support: info@adsjumbo.com (please send us a screenshot with your issue from Visual Studio or app)
+AdsJumbo shows banner and interstitial ads in Windows apps and games and pays you for every impression. It works on **Windows 10 and Windows 11**, in Microsoft Store apps and in apps you distribute yourself.
 
-AdsJumbo SDK supports: Windows UWP Apps (Windows 10, C# XAML, C++ / IL2CPP / DirectX, WinJS), Unity3D Games (Windows Store) and WinForm & WPF desktop apps (eg. from Softpedia)</br>
+- Sign up and get your App ID: https://adsjumbo.com/account/register.php
+- Integration guide on the website: https://adsjumbo.com/sdk
+- Support: live chat on adsjumbo.com, or info@adsjumbo.com (send a screenshot of the problem)
 
-📌 LAST UPDATE: 
-- Added WinForm and WPF support .NET Framework 4.6.2  ➡️ <a href="https://www.nuget.org/packages/AdsJumbo.WinForm.WPF/">NuGet package for WinForm</a></br>
-- Added C++ / DirectX / IL2CPP / Unity3D IL2CPP games ➡️ <a href="https://www.nuget.org/packages/AdsJumbo.Native/">NuGet package for C++</a></br>
+## Which SDK do I use?
 
-# AdsJumbo SDK is available for all UWP projects:</br>
-<pre>
-C#                       = <a href="https://www.nuget.org/packages/AdsJumbo/">NuGet package</a></br>
-C++ / IL2CPP / DirectX   = <a href="https://www.nuget.org/packages/AdsJumbo.Native/">NuGet package for C++ apps and IL2CPP games</a></br>
-WinJS SDK                = SDK for HTML5 apps & games is provided on the request, <a href="mailto:info@adsjumbo.com">please contact us</a></br>
-WinForm / WPF            = <a href="https://www.nuget.org/packages/AdsJumbo.Native/">NuGet package for WinForm & WPF apps and games</a></br>
-</pre></br>
-If you have any questions about SDK or need help with implementation as well for additional framework or any .NET platform, please email us at:
-<a href="mailto:info@adsjumbo.com">info@adsjumbo.com</a></br>
+| Your app is built with | Use | Section |
+|---|---|---|
+| Electron, Tauri, NW.js, WinJS, Java JCEF, CefSharp, Flutter (webview), any HTML/JavaScript app, a website | **Web SDK** (one script tag, no package) | [Web SDK](#web-sdk-html--javascript) |
+| WPF or WinForms on **.NET 6 / 7 / 8 / 9**, **WinUI 3**, .NET MAUI (Windows), Java Swing / JavaFX | **WebView2 + Web SDK** | [.NET 8, WinUI 3 and other modern apps](#net-8-winui-3-and-other-modern-apps-webview2) |
+| UWP (C# / XAML) | NuGet [`AdsJumbo`](https://www.nuget.org/packages/AdsJumbo/) | [UWP](#uwp-c--xaml-nuget-adsjumbo) |
+| UWP C++ / DirectX, Unity IL2CPP | NuGet [`AdsJumbo.Native`](https://www.nuget.org/packages/AdsJumbo.Native/) | [C++ / IL2CPP](#c--directx--il2cpp-nuget-adsjumbonative) |
+| WinForms / WPF on **.NET Framework 4.6.2 – 4.8** | NuGet [`AdsJumbo.WinForm.WPF`](https://www.nuget.org/packages/AdsJumbo.WinForm.WPF/) | [WinForms / WPF (.NET Framework)](#winforms--wpf-on-net-framework-nuget-adsjumbowinformwpf) |
 
-# Monetize with AdsJumbo Ads
-Increase your revenue opportunities by putting ads in your apps by using the AdsJumbo Advertising SDK. Our monetization platform offers a variety of ad types including banner ads, interstitial ads and native ads. Drive advertising revenue by choosing from a variety of ad formats that can be seamlessly integrated into your Windows apps and games. Our advertising SDK you can simply implement into your existing Windows 10 & UWP application or game (also Unity 3D game). </br></br>
-Supported architecture x86, x64, ARM and .NET platform
+If you are starting a new app, use the **Web SDK** or **WebView2**. The NuGet packages are kept for existing apps.
 
-# Ad Formats:
-# 1. Banner Ads
-These are static display ads that utilize a portion of a page in an app or web site. These are typically located at the top, left or bottom of your primary content and prompt the users to install some apps or view brands or products. This is still the most popular ad format in the industry today.
-# 2. Interstitial Ads
-These are full-screen ads that typically require the user to click through to continue with the app or the game. These generate more user engagement than standard banner ads and hence generate more ad revenue.
+## Ad formats and sizes
 
-# 3. Native Ads
-These are component-based ads - each piece of the advertiser's creative - is delivered to the app or web page as individual elements that you can choose to stitch into your page in any manner that fits your scenario the best. You can generate an ad creative optimizing on the style, look and feel and behavior to be very similar to the rest of your app screen or page in order to keep the most unobtrusive end user experience.
+- **Banner ads:** 728x90, 468x60, 320x50, 300x50, 300x250, 336x280, 160x600, 300x600, 160x1000. Banners refresh every 60 seconds while the window is visible.
+- **Interstitial ads:** full screen, with a close button. Show them at a natural break (after a level or a finished task), not at startup.
 
-# 🔴 Getting Started
-# Step 1: Adding References - NuGet package
-Import the AdsJumbo SDK as a reference as dependency of your Windows Visual Studio project. Click on ‘Manage NuGet Packages’, search name package ‘AdsJumbo’ in your nuget Package Manager console. Download latest version.<br/>
-Just click on button ‘Install‘ and that's all. (Don't forget to install all depencies Newtonsoft.Json>= 9.0.1)
+You can use as many ad units in one app as you like.
 
-<p><img src="https://adsjumbo.com/info/adsjumbo-nuget.png"  width="550" alt=""></p>
+---
 
-Add Content URI in "Package.appxmanifest" - URL: https://adsjumbo.com/
-<p><img src="https://adsjumbo.com/info/adsjumbo-contenturi.png"  width="550" alt=""></p>
+## Web SDK (HTML / JavaScript)
 
-# Step 2: Add XAML code 
-Add in your XAML file (eg. MainPage.xaml) following codes:<br/>
-- In the Header section:
-<pre><code>xmlns:adsjumbo="using:AdsJumbo"</code></pre>
+For Electron, Tauri, NW.js, WinJS, Java JCEF, CefSharp, Flutter webviews, PWAs and websites. Nothing to download.
 
-- In the Grid or anywhere on the XAML page just add Ad tag:<br/>
+### Banner
 
-Ad Tag you get when you login into your DASHBOARD - MY APPS - SELECT YOUR APP - GET AD TAG:<br/>
-Get your Ad Tags at: https://adsjumbo.com/login
+Put this where the banner should appear. Replace `YOUR_APP_ID` with the App ID from your dashboard.
 
-<p><img src="https://adsjumbo.com/info/adsjumbo-xaml.png"  width="550" alt=""></p>
+```html
+<div class="adsjumbo-ad" data-app="YOUR_APP_ID" data-size="728x90"></div>
+<script src="https://adsjumbo.com/adsjumbo-ads.js" async></script>
+```
 
-- NOTE: For interstitial ad, please invoke in C# code in the appropriate moment (use as many times as you like):
-<pre><code>InterstitialAd.ShowInterstitialAd();</code></pre>
+- `data-size`: one of the sizes above.
+- `data-refresh`: refresh interval in milliseconds (minimum `30000`), or `"0"` for no refresh.
+- Load the script once per page; it picks up every `.adsjumbo-ad` element, also ones you add later.
 
-- NOTE: For Unity3D Games, please remove from .csproj file following block:
-<pre><code>AllowedReferenceRelatedFileExtensions</code></pre>
- 
-# Step 3: Submit the App to the Review process
-Hit the button "Request Activation"</br>
-When your game is approved, your ads will be live and you can see real-time reports under your dashboard and enjoy your earnings!</br>
-NOTE: The limit of ad units in the app is not limited, you can use them as much as you want.
+### Interstitial
 
-# Supporting Ad Sizes:
-Banner Ads:
-- 728x90
-- 160x600
-- 300x250
-- 300x600
-- 160x1000 (Full Size Skyscaper Banner)
-- 320x50
-- 468x60
+```js
+AdsJumbo.showInterstitial({
+  app: 'YOUR_APP_ID',
+  closeAfter: 5,            // seconds before the close button works
+  onClose: function () {
+    // continue in your app
+  }
+});
+```
 
-Interstitial Ads:
-- Fullscreen / Popup Banner & Video
+### Events
 
-# Events:
- # Events for Banner Ads:
-OnAdError = When an Error Occurred on Banner Ad
-<pre><code>BannerAd.OnAdError += BannerAd_OnAdError;</code></pre>
-OnAdErrorNoAds = When No Ads are Available on Banner Ad
-<pre><code>BannerAd.OnAdErrorNoAds += BannerAd_OnAdErrorNoAds;</code></pre>
+The banner element fires `adsjumbo:loaded` when an ad is shown and `adsjumbo:noad` when there is none:
 
- # Events for Interstitial Ads:
-OnAdClosed = When an Interstitial Ad is closed
-<pre><code>InterstitialAd.OnAdClosed += InterstitialAd_OnAdClosed;</code></pre>
-OnAdError = When an Error Occurred on Interstitial Ad
-<pre><code>InterstitialAd.OnAdError += InterstitialAd_OnAdError;</code></pre>
-OnAdErrorNoAds = When an No Ads Available on Interstitial Ad
-<pre><code>InterstitialAd.OnAdErrorNoAds += InterstitialAd_OnAdErrorNoAds;</code></pre>
+```js
+document.querySelector('.adsjumbo-ad').addEventListener('adsjumbo:noad', function (e) {
+  e.currentTarget.style.display = 'none'; // hide an empty slot
+});
+```
 
-# If you want to add programmatically:
-Banner Ads:
-<pre><code>BannerAd bannerads = new BannerAd();
-bannerads.WidthAd = 728;                                            // Define Width Ad Unit
-bannerads.HeightAd = 90;                                            // Define Height Ad Unit
-bannerads.ApplicationId = "your_app_id";                            // Define Application ID
-bannerads.VerticalAlignment = VerticalAlignment.Bottom;             // Vertical Alignment
-bannerads.HorizontalAlignment = HorizontalAlignment.Center;         // Horizontal Alignment
-LayoutRoot.Children.Add(bannerads);                                 // Load in Grid Programmatically</code></pre>
+### Electron
 
-Interstitial Ads:
-<pre><code>InterstitialAd interstitialads = new InterstitialAd();
-interstitialads.ApplicationId = "your_app_id";                      // Define Application ID
-LayoutRoot.Children.Add(interstitialads);                           // Load in Grid Programmatically</code></pre>
+Open ad clicks in the user's browser instead of a new Electron window (main process):
 
-Invoke an Interstitial Ads:
-<pre><code>InterstitialAd.ShowInterstitialAd();</code></pre>
-<br/><br/>
-# 🔴 For C++ / IL2CPP / DirectX apps & games
-Please download package from NuGet called "AdsJumbo.Native" - this package is for C ++ projects and IL2CPP Unity3D games.
-This allows you to display banner and interstitial ads in the C++ apps & games published in the Windows Store.</br> 
-Download at NuGet: https://www.nuget.org/packages/AdsJumbo.Native/</br> 
-Please follow steps below, implementation takes almost 3-5 minutes.
+```js
+const { shell } = require('electron');
+mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+  shell.openExternal(url);
+  return { action: 'deny' };
+});
+```
 
-# Step 1: Adding References - NuGet package
-Import the AdsJumbo.Native SDK as a reference as dependency of your Windows Visual Studio project. Click on ‘Manage NuGet Packages’, search name package ‘AdsJumbo.Native’ in your nuget Package Manager console. Download latest version.<br/>
-Just click on button ‘Install‘ and that's all.<br/>
-Add Content URI in "Package.appxmanifest" - URL: https://adsjumbo.com/
+A complete example is in [`AdsJumbo_Electron_Example`](AdsJumbo_Electron_Example).
 
-# Step 2: Add XAML code and C++ code
-Add in your XAML file (eg. MainPage.xaml) following codes:<br/>
-- In the Header section:
-<pre><code>xmlns:adsjumbo="using:AdsJumbo"</code></pre>
+### Content-Security-Policy
 
-- In the Grid or anywhere on the XAML page just add Ad tag:<br/>
-<pre><code>
- < adsjumbo:BannerAd x:Name="bannerLeft" 
-                           VerticalAlignment="Center"
-                           HorizontalAlignment="Left" / >
-                           
- < adsjumbo:InterstitialAd x:Name="bannerInterstitial" / >
-</code> </pre>
+If your app sets a CSP, allow AdsJumbo:
 
-- For banner ad, please invoke in C++ code (define APP ID, width ad, height ad)
-<pre><code>bannerLeft->showBanner("your_app_id", 160, 600);</code></pre>
+```
+script-src 'self' https://adsjumbo.com; frame-src https://adsjumbo.com;
+```
 
-- For interstitial ad, please invoke in C++ code in the appropriate moment (use as many times as you like):
-<pre><code>bannerInterstitial->showInterstitial("your_app_id");</code></pre>
+### WinJS / UWP JavaScript apps
 
-# Step 3: Submit the App to the Review process
-Hit the button "Request Activation"</br>
-When your game is approved, your ads will be live and you can see real-time reports under your dashboard and enjoy your earnings!</br>
-NOTE: The limit of ad units in the app is not limited, you can use them as much as you want.<br/>
-<br/><br/>
-# 🔴 For WinForm
-Please download package from NuGet called "AdsJumbo.WinForm.WPF" - this package is for WinForm / WPF apps & games.
-This allows you to display banner and interstitial ads in the dekstop apps & games or on any WinForm and WPF apps</br> 
-Download at NuGet: https://www.nuget.org/packages/AdsJumbo.WinForm.WPF/
+Add `https://adsjumbo.com` to **Content URIs** in `Package.appxmanifest`, then use the banner code above. See [`AdsJumbo_WinJS_Example`](AdsJumbo_WinJS_Example).
 
-# 🔴 For WPF
-Here is a example to make it run on WPF .NET Framework:
-<pre><code>xmlns:ads="clr-namespace:AdsJumboWinForm;assembly=AdsJumboWinForm"
-<WindowsFormsHost Name="MainFormHost"> <ads:BannerAds Name="MainBanner"/> </WindowsFormsHost>
-((BannerAds)MainFormHost.Child).ShowAd(728, 90, "#ID#");</code></pre>
+### Java (JCEF, JavaFX WebView), Flutter, other frameworks
 
-# Step 1: Adding References - NuGet package
-Import the AdsJumbo.WinForm.WPF SDK as a reference as dependency of your Windows Visual Studio project. Click on ‘Manage NuGet Packages’, search name package ‘AdsJumbo.WinForm.WPF’ in your nuget Package Manager console. Download latest version.<br/>
-Just click on button ‘Install‘ and that's all.<br/>
+Any component that can show a web page can show AdsJumbo ads. Either load your own HTML page that contains the banner code, or load the ad page directly, sized to the banner:
 
-# Step 2: Add your ad unit and invoke advertisement
-Drag and drop ad unit in your designer from menu "Toolbox" - "AdsJumboWinForm" - "BannerAds" or "InterstitialAds":<br/>
-Place that ad unit component anywhere in your WinForm app, you can use more ad units on same page.<br/>
-We recommend using at least one interstitial ad for better performance in terms if revenue. 
+```
+https://adsjumbo.com/ad.php?size=728x90&app=YOUR_APP_ID
+```
 
-- For banner ad, please invoke in .cs code (width ad, height ad, define APP ID,)
-<pre><code>bannerAds.ShowAd(728, 90, "your_app_id");</code></pre>
+Open clicked links in the system browser (for JCEF: `CefLifeSpanHandler.onBeforePopup`; for Flutter: the webview's navigation delegate).
 
-- For interstitial ad, please invoke in .cs code in the appropriate moment (use as many times as you like):
-<pre><code>interstitialAd.ShowInterstitialAd("your_app_id");</code></pre>
+---
 
-# Step 3: Submit the App to the Review process
-Hit the button "Request Activation"</br>
-When your game is approved, your ads will be live and you can see real-time reports under your dashboard and enjoy your earnings!</br>
-NOTE: The limit of ad units in the app is not limited, you can use them as much as you want.
+## .NET 8, WinUI 3 and other modern apps (WebView2)
 
-# 🚩 Examples:
-- For Windows 10 Project, please download and open:</br>
-<a href="https://github.com/AdsJumbo/AdsJumbo.com/archive/master.zip">AdsJumbo_Example</a>
+The NuGet packages were built for UWP and .NET Framework. For WPF or WinForms on .NET 6/7/8/9, WinUI 3 (Windows App SDK) and .NET MAUI on Windows, show the ad in a **WebView2** control. WebView2 comes with Windows 10 and 11 (Microsoft Edge runtime).
 
-- For Unity3D games - Windows 10, please download and open:</br>
-<a href="https://github.com/AdsJumbo/AdsJumbo.com/archive/master.zip">AdsJumbo_Example_Unity3D</a>
+1. Add the NuGet package `Microsoft.Web.WebView2` (WinUI 3 already includes it).
+2. Place a WebView2 with the banner's exact size and point it at the ad page.
+3. Open ad clicks in the browser.
 
-- For C++ apps - Windows 10, please download and open:</br>
-<a href="https://github.com/AdsJumbo/AdsJumbo.com/archive/master.zip">AdsJumbo_Native_Example</a>
+**WPF (.NET 8):**
 
-- For IL2CPP Unity3D games - Windows 10, please download and open:</br>
-<a href="https://drive.google.com/file/d/1RTzn6THfepLevmw6JRo1dopcIJ4foCjq/">AdsJumbo_L2CPP_Unity3D_Example</a>
+```xml
+<Window ... xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
+  <wv2:WebView2 x:Name="AdBanner" Width="728" Height="90"
+                Source="https://adsjumbo.com/ad.php?size=728x90&amp;app=YOUR_APP_ID"/>
+</Window>
+```
 
-- For WinJS apps & games - Windows 10, please download and open:</br>
-<a href="https://drive.google.com/file/d/1PBu6BjlFyWQFlApl3G85Cur62OkqO5cJ/">AdsJumbo_WinJS_Example</a>
+```csharp
+await AdBanner.EnsureCoreWebView2Async();
+AdBanner.CoreWebView2.NewWindowRequested += (s, e) =>
+{
+    e.Handled = true;
+    Process.Start(new ProcessStartInfo(e.Uri) { UseShellExecute = true });
+};
+// The ad page reports "loaded" or "noad" for this slot:
+AdBanner.CoreWebView2.WebMessageReceived += (s, e) =>
+{
+    if (e.TryGetWebMessageAsString()?.Contains("\"noad\"") == true)
+        AdBanner.Visibility = Visibility.Collapsed;
+};
+```
 
-- For WinForm / WPF apps & games - advertising for desktop apps, please download and open:</br>
-<a href="https://github.com/AdsJumbo/AdsJumbo.com/archive/master.zip">AdsJumbo_WinForm_Example</a>
+**WinUI 3:** the same, with `<WebView2 x:Name="AdBanner" Width="728" Height="90" Source="..."/>` (namespace `Microsoft.UI.Xaml.Controls`) and `await Windows.System.Launcher.LaunchUriAsync(new Uri(e.Uri))` to open clicks.
 
-Download all examples: <a href="https://github.com/AdsJumbo/AdsJumbo.com/archive/master.zip">Download Here</a>
+**WinForms (.NET 8):** add a `Microsoft.Web.WebView2.WinForms.WebView2` control sized 728x90 and set `Source` to the same URL.
 
-Please always install the latest version of the NuGet package available at https://www.nuget.org/packages/AdsJumbo/
-</br>
-The AdsJumbo SDK is constantly updated and maintained.</br>
-Always install the latest release of SDK which which is maintained.
+**Interstitial with WebView2:** show a full-window WebView2 (or a dialog) with `https://adsjumbo.com/ad.php?size=fullscreen&app=YOUR_APP_ID` and your own close button.
 
-# ✔️ UPDATE NOTES:
-- Added support for WinForm and WPF apps & games
-- Added support for C++ architecture x64 and ARM
-- New NuGet package for C++ / DirectX / IL2CPP / Unity3D IL2CPP games
-- New SDK for WinJS (for Windows 10 apps based on HTML5 and JavaScript)
-- Updated GitHub documentation
-- Added OnAdClosed, OnAdError, OnAdErrorNoAds events
-- Minor fixes
+A complete WPF .NET 8 example is in [`AdsJumbo_WebView2_Example`](AdsJumbo_WebView2_Example).
 
-# ❓ FAQ:
-How much time will it take to implement the SDK?</br>
-- Implementation usually takes 3-5 minutes. It's very easy and simple even for beginners.</br>
+---
 
-Why I must add content URI in "Package.appxmanifest"?</br>
-- This is only needed for the interstitial unit, to invoke event "close ad". This value allows you to close the interstitial ad. If you don't want to use it in your app, you don't have to, but then you won't be able to use interstitial ads thus only banner ads</br>
+## UWP (C# / XAML), NuGet `AdsJumbo`
 
-When are available "live" ads?</br>
-- Live ads are available after approval your app or game. Just add your app, hit the button "submit to review", this is routine check by our QA team. If you have any problems with SDK implementation or any questions do not hesitate to <a href="mailto:info@adsjumbo.com"> contact us.</a></br>
+### Step 1: install the package
 
-Is there any exclusivity ?</br>
-- Definitely no! It is always up to what you to decide. You can use more ad providers at the same time to increase your earnings. With us there is no condition of exclusivity. Your satisfaction is always important.</br>
+In Visual Studio: **Manage NuGet Packages** → search `AdsJumbo` → **Install**. Or:
 
-Can I use more ad units on same page / app?</br>
-- Yes, definitely. You can use multiple ad units on a page / app. At the same time, We recommend using at least one interstitial ad for better performance in term if revenue.
-</br>
+```
+Install-Package AdsJumbo
+```
 
-# Support:
-If you have any technical questions or comments, please email us at:
-info@adsjumbo.com
+Add `https://adsjumbo.com/` to **Content URIs** in `Package.appxmanifest`.
 
-Or simply check GitHub documentation here or at:
-https://adsjumbo.com/sdk
+<p><img src="https://adsjumbo.com/info/adsjumbo-nuget.png" width="550" alt="NuGet"></p>
+<p><img src="https://adsjumbo.com/info/adsjumbo-contenturi.png" width="550" alt="Content URI"></p>
+
+### Step 2: add the ad units in XAML
+
+```xml
+xmlns:adsjumbo="using:AdsJumbo"
+
+<adsjumbo:BannerAd x:Name="bannerAd" ApplicationId="YOUR_APP_ID" WidthAd="728" HeightAd="90"
+                   VerticalAlignment="Bottom" HorizontalAlignment="Center"/>
+<adsjumbo:InterstitialAd x:Name="interstitialAd" ApplicationId="YOUR_APP_ID"/>
+```
+
+<p><img src="https://adsjumbo.com/info/adsjumbo-xaml.png" width="550" alt="XAML"></p>
+
+Unity3D (UWP build): if the build fails, remove the `<Import Project="...AdsJumbo..." />` block that NuGet adds to the `.csproj`.
+
+### Or add them in code
+
+```csharp
+var bannerAd = new BannerAd
+{
+    WidthAd = 728,
+    HeightAd = 90,
+    ApplicationId = "YOUR_APP_ID",
+    VerticalAlignment = VerticalAlignment.Bottom,
+    HorizontalAlignment = HorizontalAlignment.Center
+};
+LayoutRoot.Children.Add(bannerAd);
+
+var interstitialAd = new InterstitialAd { ApplicationId = "YOUR_APP_ID" };
+LayoutRoot.Children.Add(interstitialAd);
+```
+
+Show the interstitial on the **instance** (it is not a static method):
+
+```csharp
+interstitialAd.ShowInterstitialAd();
+```
+
+### Events
+
+```csharp
+bannerAd.OnAdError       += BannerAd_OnAdError;        // an error occurred
+bannerAd.OnAdErrorNoAds  += BannerAd_OnAdErrorNoAds;   // no ad available
+
+interstitialAd.OnAdClosed     += InterstitialAd_OnAdClosed;
+interstitialAd.OnAdError      += InterstitialAd_OnAdError;
+interstitialAd.OnAdErrorNoAds += InterstitialAd_OnAdErrorNoAds;
+```
+
+Example: [`AdsJumbo_Example`](AdsJumbo_Example), Unity: [`AdsJumbo_Example_Unity3D`](AdsJumbo_Example_Unity3D).
+
+---
+
+## C++ / DirectX / IL2CPP, NuGet `AdsJumbo.Native`
+
+For UWP C++ apps and Unity IL2CPP games.
+
+1. **Manage NuGet Packages** → `AdsJumbo.Native` → **Install**. Add `https://adsjumbo.com/` to **Content URIs**.
+2. In XAML:
+
+```xml
+xmlns:adsjumbo="using:AdsJumbo"
+
+<adsjumbo:BannerAd x:Name="bannerLeft" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+<adsjumbo:InterstitialAd x:Name="bannerInterstitial"/>
+```
+
+3. In C++:
+
+```cpp
+bannerLeft->showBanner("YOUR_APP_ID", 160, 600);        // App ID, width, height
+bannerInterstitial->showInterstitial("YOUR_APP_ID");    // at a natural break
+```
+
+Example: [`AdsJumbo_Native_Example`](AdsJumbo_Native_Example). IL2CPP Unity example: [download](https://drive.google.com/file/d/1RTzn6THfepLevmw6JRo1dopcIJ4foCjq/).
+
+---
+
+## WinForms / WPF on .NET Framework, NuGet `AdsJumbo.WinForm.WPF`
+
+For apps on .NET Framework 4.6.2 to 4.8. On .NET 6 or later use [WebView2](#net-8-winui-3-and-other-modern-apps-webview2).
+
+1. **Manage NuGet Packages** → `AdsJumbo.WinForm.WPF` → **Install**.
+2. **WinForms:** drag **BannerAds** or **InterstitialAds** from the Toolbox (section *AdsJumboWinForm*) onto your form, then:
+
+```csharp
+bannerAds.ShowAd(728, 90, "YOUR_APP_ID");          // width, height, App ID
+interstitialAd.ShowInterstitialAd("YOUR_APP_ID");  // at a natural break
+```
+
+3. **WPF (.NET Framework):**
+
+```xml
+xmlns:ads="clr-namespace:AdsJumboWinForm;assembly=AdsJumboWinForm"
+
+<WindowsFormsHost Name="MainFormHost">
+  <ads:BannerAds Name="MainBanner"/>
+</WindowsFormsHost>
+```
+
+```csharp
+((BannerAds)MainFormHost.Child).ShowAd(728, 90, "YOUR_APP_ID");
+```
+
+Example: [`AdsJumbo_WinForm_Example`](AdsJumbo_WinForm_Example).
+
+---
+
+## Activation, testing and payments
+
+- **Activation:** add the ads to your app, then click **Request activation** on the app's page in your dashboard. Ads go live straight away.
+- **No test mode:** every ad shown is a real impression and appears in your dashboard within a few minutes. **Don't click your own ads**: invalid clicks and impressions are not paid.
+- **Payments:** request payouts from your dashboard.
+
+## Privacy and consent
+
+- The SDK sets no cookies. Some ads come from partner networks that may use their own.
+- Mention the ads in your app's privacy policy, and ask for consent where your users' local rules require it (for example the EU and UK).
+- **Apps made for children:** write to info@adsjumbo.com before adding ads to an app that is directed at children.
+
+## Network and firewall
+
+Ads load over HTTPS from these addresses (older SDK versions use the last three). Allow them if your app or your users' network filters traffic:
+
+```
+adsjumbo.com
+games.gamessumo.com
+game.playjolt.com
+games.gameyop.com
+```
+
+## Troubleshooting
+
+- **Blank banner:** the App ID is wrong, the app isn't activated yet, or there is no ad for this size right now (listen for `adsjumbo:noad` / `OnAdErrorNoAds` and hide the slot). Check that the device has internet access and that your CSP allows `https://adsjumbo.com`.
+- **Cloudflare error page (5xx) inside the banner:** a temporary problem on our side. Write to info@adsjumbo.com with your App ID and the time it happened.
+- **Clicks do nothing (WinForms package):** the old package uses the Internet Explorer engine. Move to [WebView2](#net-8-winui-3-and-other-modern-apps-webview2).
+- **Package doesn't install on .NET 8 / .NET 9 / MAUI:** the NuGet packages target UWP and .NET Framework. Use [WebView2](#net-8-winui-3-and-other-modern-apps-webview2).
+
+## Examples in this repository
+
+| Folder | Platform |
+|---|---|
+| [`AdsJumbo_Electron_Example`](AdsJumbo_Electron_Example) | Electron (Web SDK) |
+| [`AdsJumbo_WebView2_Example`](AdsJumbo_WebView2_Example) | WPF .NET 8 with WebView2 |
+| [`AdsJumbo_WinJS_Example`](AdsJumbo_WinJS_Example) | UWP JavaScript (Web SDK) |
+| [`AdsJumbo_Example`](AdsJumbo_Example) | UWP C# / XAML |
+| [`AdsJumbo_Example_Unity3D`](AdsJumbo_Example_Unity3D) | Unity3D UWP |
+| [`AdsJumbo_Native_Example`](AdsJumbo_Native_Example) | UWP C++ |
+| [`AdsJumbo_WinForm_Example`](AdsJumbo_WinForm_Example) | WinForms (.NET Framework) |
+
+Questions or feedback: live chat on https://adsjumbo.com or info@adsjumbo.com.
