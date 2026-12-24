@@ -1,0 +1,20 @@
+{
+  "name": "adsjumbo",
+  "version": "1.0.0",
+  "description": "AdsJumbo banner and interstitial ads for Electron, Tauri, NW.js, web views and websites",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./electron": { "types": "./electron.d.ts", "default": "./electron.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "electron.js", "electron.d.ts", "README.md", "LICENSE"],
+  "keywords": ["adsjumbo", "ads", "advertising", "banner", "interstitial", "monetization", "electron", "tauri", "webview", "desktop"],
+  "homepage": "https://github.com/AdsJumbo/AdsJumbo.com#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/AdsJumbo/AdsJumbo.com.git", "directory": "SDK/adsjumbo-npm" },
+  "bugs": { "url": "https://github.com/AdsJumbo/AdsJumbo.com/issues" },
+  "author": "AdsJumbo <info@adsjumbo.com>",
+  "license": "MIT",
+  "sideEffects": false
+}

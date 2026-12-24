@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net462;net6.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>AdsJumbo</RootNamespace>
+    <AssemblyName>AdsJumbo.WebView2</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <PackageId>AdsJumbo.WebView2</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>AdsJumbo</Authors>
+    <Company>AdsJumbo</Company>
+    <Product>AdsJumbo SDK</Product>
+    <Title>AdsJumbo ads for WPF and WinForms (.NET 6, 7, 8, 9 and .NET Framework 4.6.2+)</Title>
+    <Description>Banner and interstitial ads for Windows desktop apps. WPF and WinForms controls built on Microsoft Edge WebView2, for .NET 6, 7, 8 and 9 and .NET Framework 4.6.2 to 4.8. Windows 10 and 11. Replaces AdsJumbo.WinForm.WPF.</Description>
+    <PackageTags>adsjumbo;ads;advertising;banner;interstitial;monetization;wpf;winforms;webview2;windows;desktop;net8</PackageTags>
+    <PackageProjectUrl>https://github.com/AdsJumbo/AdsJumbo.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/AdsJumbo/AdsJumbo.com</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>AdsJumbo</Copyright>
+    <PackageReleaseNotes>1.0.0: first release. WPF and WinForms BannerAd and InterstitialAd on WebView2.</PackageReleaseNotes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
