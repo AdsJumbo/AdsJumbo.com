@@ -15,6 +15,7 @@ AdsJumbo shows banner and interstitial ads in Windows apps and games and pays yo
 | Electron, Tauri, NW.js, WinJS, Java JCEF, CefSharp, Flutter (webview), any HTML/JavaScript app, a website | **Web SDK** (one script tag, no package) | [Web SDK](#web-sdk-html--javascript) |
 | WPF or WinForms on **.NET 6 / 7 / 8 / 9**, **WinUI 3**, .NET MAUI (Windows), Java Swing / JavaFX | **WebView2 + Web SDK** | [.NET 8, WinUI 3 and other modern apps](#net-8-winui-3-and-other-modern-apps-webview2) |
 | UWP (C# / XAML) | NuGet [`AdsJumbo`](https://www.nuget.org/packages/AdsJumbo/) | [UWP](#uwp-c--xaml-nuget-adsjumbo) |
+| Native **Win32 C++** desktop app (no UWP), MFC, ATL, wxWidgets, Qt | **WebView2** (no .NET, no helper process) | [Win32 C++](#win32-c-native-desktop-webview2) |
 | UWP C++ / DirectX, Unity IL2CPP | NuGet [`AdsJumbo.Native`](https://www.nuget.org/packages/AdsJumbo.Native/) | [C++ / IL2CPP](#c--directx--il2cpp-nuget-adsjumbonative) |
 | WinForms / WPF on **.NET Framework 4.6.2 – 4.8** | NuGet [`AdsJumbo.WinForm.WPF`](https://www.nuget.org/packages/AdsJumbo.WinForm.WPF/) | [WinForms / WPF (.NET Framework)](#winforms--wpf-on-net-framework-nuget-adsjumbowinformwpf) |
 
@@ -25,7 +26,7 @@ If you are starting a new app, use the **Web SDK** or **WebView2**. The NuGet pa
 | Package | Platforms | Latest | Status |
 |---|---|---|---|
 | Web SDK `https://adsjumbo.com/adsjumbo-ads.js` | Electron, Tauri, NW.js, WinJS, JCEF, CefSharp, Flutter webviews, websites | 1.0.0 (Dec 2026) | **Current**, recommended |
-| WebView2 (no package, see below) | WPF / WinForms on .NET 6–9, WinUI 3, .NET MAUI on Windows | — | **Current**, recommended |
+| WebView2 (no package, see below) | WPF / WinForms on .NET 6–9, WinUI 3, .NET MAUI on Windows, native Win32 C++ | — | **Current**, recommended |
 | NuGet [`AdsJumbo`](https://www.nuget.org/packages/AdsJumbo/) | UWP C# / XAML, Unity (UWP) | 5.9.1 | Legacy: still serves ads, no new versions |
 | NuGet [`AdsJumbo.Native`](https://www.nuget.org/packages/AdsJumbo.Native/) | UWP C++ / DirectX, Unity IL2CPP | 1.2.0 | Legacy: still serves ads, no new versions (x86, x64, ARM, ARM64) |
 | NuGet [`AdsJumbo.WinForm.WPF`](https://www.nuget.org/packages/AdsJumbo.WinForm.WPF/) | WinForms / WPF on .NET Framework 4.6.2–4.8 | 1.5.0 | Legacy: still serves ads, uses the Internet Explorer engine (clicks may fail on PCs without IE). Move to WebView2 |
@@ -162,6 +163,22 @@ AdBanner.CoreWebView2.WebMessageReceived += (s, e) =>
 A complete WPF .NET 8 example is in [`AdsJumbo_WebView2_Example`](AdsJumbo_WebView2_Example).
 
 ---
+
+## Win32 C++ (native desktop, WebView2)
+
+For plain Win32 C++ apps (no XAML, no UWP, no .NET). `AdsJumbo.Native` is for UWP only and does not work in a Win32 app, and you do not need a WinForms companion process: host a WebView2 control for each ad slot, sized exactly to the banner, and navigate it to
+
+```
+https://adsjumbo.com/ad.php?size=728x90&app=YOUR_APP_ID
+```
+
+1. Install the NuGet package `Microsoft.Web.WebView2` (or let CMake download it, as in the example).
+2. `CreateCoreWebView2EnvironmentWithOptions` → `CreateCoreWebView2Controller` for your window → `put_Bounds` with the banner size → `Navigate(url)`.
+3. In `add_NewWindowRequested`, set `Handled` and open the URI with `ShellExecuteW` so ad clicks go to the user's browser.
+4. `add_WebMessageReceived` gets `{"adsjumbo":1,"event":"loaded"|"noad"}`: hide the slot on `noad`.
+5. Refresh banners every 60 seconds or more, only while the window is visible.
+
+Full working example with banners, DPI scaling and an interstitial: [`AdsJumbo_Win32_Example`](AdsJumbo_Win32_Example) (`cmake -S . -B build -A x64 && cmake --build build --config Release`). The same approach works in MFC, ATL, wxWidgets and Qt (`QWebEngineView`).
 
 ## UWP (C# / XAML), NuGet `AdsJumbo`
 
@@ -324,6 +341,7 @@ games.gameyop.com
 | [`AdsJumbo_WinJS_Example`](AdsJumbo_WinJS_Example) | UWP JavaScript (Web SDK) |
 | [`AdsJumbo_Example`](AdsJumbo_Example) | UWP C# / XAML |
 | [`AdsJumbo_Example_Unity3D`](AdsJumbo_Example_Unity3D) | Unity3D UWP |
+| [`AdsJumbo_Win32_Example`](AdsJumbo_Win32_Example) | Win32 C++ desktop with WebView2 (CMake) |
 | [`AdsJumbo_Native_Example`](AdsJumbo_Native_Example) | UWP C++ |
 | [`AdsJumbo_WinForm_Example`](AdsJumbo_WinForm_Example) | WinForms (.NET Framework) |
 
