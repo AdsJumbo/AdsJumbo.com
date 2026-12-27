@@ -40,6 +40,7 @@ Not available as a package yet: Java (Swing / JavaFX) and Flutter. Use the [web 
 
 - **Banner ads:** 728x90, 468x60, 320x50, 300x50, 300x250, 336x280, 160x600, 300x600, 160x1000. Banners refresh every 60 seconds while the window is visible.
 - **Interstitial ads:** full screen, with a close button. Show them at a natural break (after a level or a finished task), not at startup.
+- **Rewarded ads:** full screen, chosen by the player, with a 15-second countdown and a signed callback to your server. See [Rewarded ads](#rewarded-ads-verified-server-callback).
 
 You can use as many ad units in one app as you like.
 
@@ -73,6 +74,24 @@ AdsJumbo.showInterstitial({
   }
 });
 ```
+
+### Rewarded
+
+Give the player a reward (coins, lives, hints) for watching a full-screen ad. Only show it when the player asks for it (for example a "Watch an ad for 10 coins" button). The player can close the ad at any time; the reward is for watching, never for clicking.
+
+```js
+AdsJumbo.showRewarded({
+  app: 'YOUR_APP_ID',
+  userId: player.id,               // your player ID, sent back in the server callback
+  onReward: function (r) {         // the ad was on screen for 15 s: r.txn, r.reward, r.amount
+    showMessage('+' + r.amount + ' ' + r.reward);
+  },
+  onNoAd: function () { showMessage('No ad right now, try again later'); },
+  onClose: function (rewarded) { resumeGame(); }
+});
+```
+
+`onReward` is for your game's screen. Grant the reward from the **server callback** (see [Rewarded ads](#rewarded-ads-verified-server-callback)), which a cheater cannot fake.
 
 ### Events
 
@@ -299,6 +318,53 @@ xmlns:ads="clr-namespace:AdsJumboWinForm;assembly=AdsJumboWinForm"
 ```
 
 Example: [`AdsJumbo_WinForm_Example`](AdsJumbo_WinForm_Example).
+
+---
+
+## Rewarded ads (verified server callback)
+
+Works with every SDK that shows the ad page in a web view: the Web SDK (`AdsJumbo.showRewarded`, above), WebView2 (.NET 8, WinUI 3, Win32 C++), UWP and Unity.
+
+**1. Set up the reward.** Dashboard → Developer → **Rewarded Ads**: pick the app, set the reward name and amount and your server's callback URL. You get a secret key; keep it on your server only.
+
+**2. Show the ad.** Native apps open this URL full screen in their web view:
+
+```
+https://adsjumbo.com/ad.php?size=fullscreen&rewarded=1&app=YOUR_APP_ID&uid=PLAYER_ID
+```
+
+The page posts JSON messages to the host (WebView2 `WebMessageReceived`, UWP `ScriptNotify`, or `window.postMessage` in an iframe):
+
+| Message | Meaning |
+|---|---|
+| `{"adsjumbo":1,"event":"loaded","rewarded":1}` | an ad is showing; a 15-second countdown starts |
+| `{"adsjumbo":1,"event":"noad"}` | no ad right now: close the view and tell the player |
+| `{"adsjumbo":1,"event":"rewarded","txn":"…","reward":"coins","amount":10,"user_id":"…"}` | the ad was on screen for 15 s and the view was verified |
+| `{"adsjumbo":1,"event":"reward_failed","error":"…"}` | no reward (for example `daily_limit` or `already_used`) |
+
+Always let the player close the view; give the reward only after `rewarded`.
+
+**3. Grant the reward on your server.** After a verified view AdsJumbo calls your URL:
+
+```
+GET https://your-server/adsjumbo-reward?app=APP_ID&user_id=PLAYER_ID&txn_id=UNIQUE_ID&reward=coins&amount=10&ts=UNIX_TIME&sig=SIGNATURE
+```
+
+`sig` is the hex HMAC-SHA256 of `txn_id|user_id|app|amount|ts` with your secret key. Answer HTTP 200 when done. If your server does not answer with 2xx, AdsJumbo retries 5 more times over about an hour, so store `txn_id` and ignore repeats. Test callbacks from the dashboard carry `test=1`.
+
+```php
+<?php
+$secret = 'YOUR_SECRET_KEY';
+$q = $_GET;
+$sig = hash_hmac('sha256', $q['txn_id'].'|'.$q['user_id'].'|'.$q['app'].'|'.(int)$q['amount'].'|'.(int)$q['ts'], $secret);
+if (!hash_equals($sig, (string)$q['sig'])) { http_response_code(403); exit('bad signature'); }
+if (!empty($q['test'])) exit('ok');               // test from the dashboard
+if (already_granted($q['txn_id'])) exit('ok');    // repeat
+grant_reward($q['user_id'], (int)$q['amount'], $q['txn_id']);
+echo 'ok';
+```
+
+Each view can be rewarded once, by the same visitor that saw it, and bots are refused. A player can earn up to 100 rewards per app per day.
 
 ---
 
